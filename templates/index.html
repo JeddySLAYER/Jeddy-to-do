@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Gestion des tâches</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 min-h-screen p-10">
+
+<div class="max-w-7xl mx-auto bg-white shadow-lg rounded-xl p-8">
+
+<div class="flex justify-between items-center mb-6">
+
+<h1 class="text-3xl font-bold">Gestion des tâches</h1>
+
+<button
+onclick="openModal()"
+class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+>
+Ajouter une tâche
+</button>
+
+</div>
+
+<table class="w-full border">
+
+<thead class="bg-gray-200">
+
+<tr>
+
+<th class="p-3 text-left">Titre</th>
+<th class="p-3 text-left">Description</th>
+<th class="p-3 text-center">Etat</th>
+<th class="p-3 text-center">Date début</th>
+<th class="p-3 text-center">Date fin</th>
+<th class="p-3 text-center">Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="taskTable"></tbody>
+
+</table>
+
+</div>
+
+
+<!-- MODAL -->
+
+<div id="modal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center">
+
+<div class="bg-white rounded-xl p-6 w-96">
+
+<h2 class="text-xl font-bold mb-4">Tâche</h2>
+
+<input
+id="taskTitle"
+placeholder="Titre"
+class="w-full border p-2 mb-3 rounded"
+/>
+
+<textarea
+id="taskDescription"
+placeholder="Description"
+class="w-full border p-2 mb-3 rounded"
+></textarea>
+
+<select
+id="taskStatus"
+class="w-full border p-2 mb-3 rounded"
+>
+
+<option value="todo">À faire</option>
+<option value="progress">En cours</option>
+<option value="done">Terminée</option>
+
+</select>
+
+<label class="block text-sm mb-1">Date début</label>
+
+<input
+type="date"
+id="taskStart"
+class="w-full border p-2 mb-3 rounded"
+/>
+
+<label class="block text-sm mb-1">Date fin</label>
+
+<input
+type="date"
+id="taskEnd"
+class="w-full border p-2 mb-4 rounded"
+/>
+
+<div class="flex justify-end gap-2">
+
+<button onclick="closeModal()" class="px-4 py-2 border rounded">
+Annuler
+</button>
+
+<button onclick="saveTask()" class="bg-blue-600 text-white px-4 py-2 rounded">
+Sauvegarder
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="/static/app.js"></script>
+
+</body>
+</html>
